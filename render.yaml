@@ -1,0 +1,38 @@
+services:
+  - type: web
+    name: eyerov-api
+    runtime: docker
+    repo: https://github.com/SHANUTYAGI123/eyerov-equipment-tracker
+    rootDir: backend
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: ADMIN_REGISTRATION_KEY
+        generateValue: true
+      - key: CORS_ORIGIN
+        fromService:
+          type: web
+          name: eyerov-ui
+          property: host
+      - key: COOKIE_SECURE
+        value: "true"
+
+  - type: web
+    name: eyerov-ui
+    runtime: docker
+    repo: https://github.com/SHANUTYAGI123/eyerov-equipment-tracker
+    rootDir: frontend
+    plan: starter
+    envVars:
+      - key: VITE_API_URL
+        value: /api
+      - key: VITE_SOCKET_URL
+        value: ""

@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Logs & temporary data
+*.log
+npm-debug.log*
+.mongo-data/
+coverage/
+
+# OS & Editor
+.DS_Store
+.vscode/
+.idea/
