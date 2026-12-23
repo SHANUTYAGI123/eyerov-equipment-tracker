@@ -115,7 +115,7 @@ export function DashboardLayout() {
         {/* Desktop Sidebar */}
         <aside
           className={cn(
-            'hidden lg:flex flex-col border-r border-slate-800/90 bg-[#0D1728] transition-all duration-200 shrink-0',
+            'hidden lg:flex sticky top-0 h-screen flex-col border-r border-slate-800/90 bg-[#0D1728] transition-all duration-200 shrink-0',
             collapsed ? 'w-[72px]' : 'w-64'
           )}
         >
